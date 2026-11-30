@@ -339,6 +339,7 @@ h1, h2, .wordmark, .phone, .arc-name {
   .juice-list { margin-top: 32px; gap: 22px; }
 
   .story { padding-inline: 10px; }
+  .panel { min-height: 0; }
   .panel h2 { padding: 36px 24px 0; }
   .panel-right { padding: 32px 24px 40px; gap: 36px; }
   .leaf-photo { width: 86vw; margin-bottom: calc(86vw * -0.25); }
