@@ -222,91 +222,96 @@
   </div>
 </section>
 
-<!-- BUILD A BOWL: drag row of steps -->
+<!-- BUILD A BOWL: a grid on wide screens, one step at a time on phones -->
 <section class="build" id="bowl" aria-labelledby="bowl-title">
-  <div class="build-head wrap">
-    <div data-rise>
-      <h2 id="bowl-title">Build your own bowl</h2>
-      <p>A base, five toppings and a dressing for $14.50. Pick yours and call it in.</p>
-    </div>
-    <div class="build-nav" data-rise>
-      <button class="sq" data-dir="-1" aria-label="Previous step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button class="sq" data-dir="1" aria-label="Next step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-    </div>
+  <div class="build-head wrap" data-rise>
+    <h2 id="bowl-title">Build your own bowl</h2>
+    <p>A base, five toppings and a dressing for $14.50. Pick yours and call it in.</p>
   </div>
-  <div class="wrap"><div class="progress" aria-hidden="true"><i></i></div></div>
 
   <form class="steps" id="builder" onsubmit="return false">
-    <fieldset aria-labelledby="st1" class="step s-base" data-rise>
-      <h3 id="st1">First, a base</h3>
-      <p class="step-note">Brown rice or quinoa, on a full or half bowl.</p>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="base" value="Brown rice" checked><span>Brown rice</span></label>
-        <label class="opt"><input type="radio" name="base" value="Quinoa"><span>Quinoa</span></label>
-      </div>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="size" value="full" checked><span>Full bowl $14.50</span></label>
-        <label class="opt"><input type="radio" name="size" value="half"><span>Half bowl $10</span></label>
+    <fieldset aria-labelledby="st1" class="step s-base open" data-rise>
+      <div class="step-head"><h3 id="st1"><button type="button" class="step-toggle" aria-expanded="true" aria-controls="sb1">First, a base</button></h3><span class="pick" data-pick="base"></span></div>
+      <div class="step-body" id="sb1">
+        <p class="step-note">Brown rice or quinoa, on a full or half bowl.</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="base" value="Brown rice" checked><span>Brown rice</span></label>
+          <label class="opt"><input type="radio" name="base" value="Quinoa"><span>Quinoa</span></label>
+        </div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="size" value="full" checked><span>Full bowl $14.50</span></label>
+          <label class="opt"><input type="radio" name="size" value="half"><span>Half bowl $10</span></label>
+        </div>
+        <button type="button" class="btn-next" data-next>Next: toppings</button>
       </div>
     </fieldset>
 
     <fieldset aria-labelledby="st2" class="step step-wide s-top" data-rise>
-      <h3 id="st2">Then five toppings</h3>
-      <p class="step-note"><span data-count>0 of 5 picked.</span> Up to two can be premium. Extras are $2, or $3 premium.</p>
-      <div class="opts chips" data-group="reg">
-        <label class="opt"><input type="checkbox" name="top" value="Kale"><span>Kale</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Spinach"><span>Spinach</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Arugula"><span>Arugula</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Cucumber"><span>Cucumber</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Beets"><span>Beets</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Radish"><span>Radish</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Broccoli"><span>Broccoli</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Red cabbage"><span>Red cabbage</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Red pepper"><span>Red pepper</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Carrot"><span>Carrot</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Roasted sweet potato"><span>Roasted sweet potato</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Roasted chickpeas"><span>Roasted chickpeas</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Black beans"><span>Black beans</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Roasted corn"><span>Roasted corn</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Pico de gallo"><span>Pico de gallo</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Marinated tofu"><span>Marinated tofu</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Pumpkin seeds"><span>Pumpkin seeds</span></label>
-        <label class="opt"><input type="checkbox" name="top" value="Hemp hearts"><span>Hemp hearts</span></label>
-      </div>
-      <p class="step-sub">Premium</p>
-      <div class="opts chips" data-group="prem">
-        <label class="opt prem"><input type="checkbox" name="top" value="Avocado" data-premium><span>Avocado</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Guacamole" data-premium><span>Guacamole</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Hummus" data-premium><span>Hummus</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Tahini" data-premium><span>Tahini</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Eggs" data-premium><span>Eggs</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Cashews" data-premium><span>Cashews</span></label>
-        <label class="opt prem"><input type="checkbox" name="top" value="Super Speed Mix" data-premium><span>Super Speed Mix</span></label>
+      <div class="step-head"><h3 id="st2"><button type="button" class="step-toggle" aria-expanded="true" aria-controls="sb2">Then five toppings</button></h3><span class="pick" data-pick="top"></span></div>
+      <div class="step-body" id="sb2">
+        <p class="step-note"><span data-count>0 of 5 picked.</span> Up to two can be premium. Extras are $2, or $3 premium.</p>
+        <div class="opts chips" data-group="reg">
+          <label class="opt"><input type="checkbox" name="top" value="Kale"><span>Kale</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Spinach"><span>Spinach</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Arugula"><span>Arugula</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Cucumber"><span>Cucumber</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Beets"><span>Beets</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Radish"><span>Radish</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Broccoli"><span>Broccoli</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Red cabbage"><span>Red cabbage</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Red pepper"><span>Red pepper</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Carrot"><span>Carrot</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Roasted sweet potato"><span>Roasted sweet potato</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Roasted chickpeas"><span>Roasted chickpeas</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Black beans"><span>Black beans</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Roasted corn"><span>Roasted corn</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Pico de gallo"><span>Pico de gallo</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Marinated tofu"><span>Marinated tofu</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Pumpkin seeds"><span>Pumpkin seeds</span></label>
+          <label class="opt"><input type="checkbox" name="top" value="Hemp hearts"><span>Hemp hearts</span></label>
+        </div>
+        <p class="step-sub">Premium</p>
+        <div class="opts chips" data-group="prem">
+          <label class="opt prem"><input type="checkbox" name="top" value="Avocado" data-premium><span>Avocado</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Guacamole" data-premium><span>Guacamole</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Hummus" data-premium><span>Hummus</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Tahini" data-premium><span>Tahini</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Eggs" data-premium><span>Eggs</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Cashews" data-premium><span>Cashews</span></label>
+          <label class="opt prem"><input type="checkbox" name="top" value="Super Speed Mix" data-premium><span>Super Speed Mix</span></label>
+        </div>
+        <button type="button" class="btn-next" data-next>Next: dressing</button>
       </div>
     </fieldset>
 
     <fieldset aria-labelledby="st3" class="step s-dress" data-rise>
-      <h3 id="st3">A dressing</h3>
-      <p class="step-note">One is included. A second is $2.</p>
-      <div class="opts col">
-        <label class="opt"><input type="radio" name="dressing" value="Spicy Thai" checked><span>Spicy Thai</span></label>
-        <label class="opt"><input type="radio" name="dressing" value="Tahini lemon"><span>Tahini lemon</span></label>
-        <label class="opt"><input type="radio" name="dressing" value="Cashew sour cream"><span>Cashew sour cream</span></label>
-        <label class="opt"><input type="radio" name="dressing" value="No dressing"><span>No dressing</span></label>
+      <div class="step-head"><h3 id="st3"><button type="button" class="step-toggle" aria-expanded="true" aria-controls="sb3">A dressing</button></h3><span class="pick" data-pick="dress"></span></div>
+      <div class="step-body" id="sb3">
+        <p class="step-note">One is included. A second is $2.</p>
+        <div class="opts col">
+          <label class="opt"><input type="radio" name="dressing" value="Spicy Thai" checked><span>Spicy Thai</span></label>
+          <label class="opt"><input type="radio" name="dressing" value="Tahini lemon"><span>Tahini lemon</span></label>
+          <label class="opt"><input type="radio" name="dressing" value="Cashew sour cream"><span>Cashew sour cream</span></label>
+          <label class="opt"><input type="radio" name="dressing" value="No dressing"><span>No dressing</span></label>
+        </div>
+        <label class="opt"><input type="checkbox" name="extraDressing"><span>Extra dressing $2</span></label>
+        <button type="button" class="btn-next" data-next>Next: protein</button>
       </div>
-      <label class="opt"><input type="checkbox" name="extraDressing"><span>Extra dressing $2</span></label>
     </fieldset>
 
     <fieldset aria-labelledby="st4" class="step s-prot" data-rise>
-      <h3 id="st4">Protein, if you like</h3>
-      <p class="step-note">Organic chicken or beef, priced at the counter.</p>
-      <div class="opts col">
-        <label class="opt"><input type="radio" name="protein" value="" checked><span>No protein</span></label>
-        <label class="opt"><input type="radio" name="protein" value="Organic chicken"><span>Organic chicken</span></label>
-        <label class="opt"><input type="radio" name="protein" value="Organic beef"><span>Organic beef</span></label>
+      <div class="step-head"><h3 id="st4"><button type="button" class="step-toggle" aria-expanded="true" aria-controls="sb4">Protein, if you like</button></h3><span class="pick" data-pick="prot"></span></div>
+      <div class="step-body" id="sb4">
+        <p class="step-note">Organic chicken or beef, priced at the counter.</p>
+        <div class="opts col">
+          <label class="opt"><input type="radio" name="protein" value="" checked><span>No protein</span></label>
+          <label class="opt"><input type="radio" name="protein" value="Organic chicken"><span>Organic chicken</span></label>
+          <label class="opt"><input type="radio" name="protein" value="Organic beef"><span>Organic beef</span></label>
+        </div>
+        <p class="step-sub">Or make it a wrap</p>
+        <label class="opt"><input type="checkbox" name="wrap"><span>Wrap it</span></label>
+        <button type="button" class="btn-next" data-next>See my bowl</button>
       </div>
-      <p class="step-sub">Or make it a wrap</p>
-      <label class="opt"><input type="checkbox" name="wrap"><span>Wrap it</span></label>
     </fieldset>
 
     <div class="step step-sum s-sum" data-rise>
@@ -321,20 +326,22 @@
   </form>
 </section>
 
-<!-- JUICES: one frame, three distances -->
-<section class="juices" id="juices" aria-labelledby="juice-title">
-  <div class="juice-stage">
-    <h2 id="juice-title" class="juice-h"><span class="juice-a">100% organic,</span> <span class="juice-b">cold pressed.</span></h2>
-    <div class="juice-frame">
+<!-- JUICES: the headline across, the juices beside their photograph -->
+<section class="juices wrap" id="juices" aria-labelledby="juice-title">
+  <h2 id="juice-title" data-rise><span class="nowrap">100% organic,</span> <span class="nowrap">cold pressed.</span></h2>
+  <div class="juice-grid">
+    <div class="juice-copy">
+      <p class="juice-lead" data-rise>Pressed from raw, organic fruit and vegetables to keep the nutrients in, with nothing artificial added.</p>
+      <ul class="juice-list">
+        <li data-rise><h3>Re-Pair</h3><p>Pineapple, lemon, fennel, celery, mint, cucumber</p></li>
+        <li data-rise><h3>Re-Plenish</h3><p>Apple, lemon, spinach, cucumber, spirulina, kale</p></li>
+        <li data-rise><h3>Re-Cover</h3><p>Orange, carrot, sweet potato, turmeric, lemon</p></li>
+      </ul>
+    </div>
+    <div class="juice-photo" data-rise>
       <img src="assets/juices.webp" alt="Three RawBlendz juices on the counter: Re-Pair, Re-Plenish and Re-Cover, with a juice shot" width="1600" height="1444" loading="lazy">
     </div>
-    <ul class="juice-list">
-      <li data-j="0"><b>Re-Pair</b> Pineapple, lemon, fennel, celery, mint, cucumber</li>
-      <li data-j="1"><b>Re-Plenish</b> Apple, lemon, spinach, cucumber, spirulina, kale</li>
-      <li data-j="2"><b>Re-Cover</b> Orange, carrot, sweet potato, turmeric, lemon</li>
-    </ul>
   </div>
-  <i class="mark" data-stage="0"></i><i class="mark" data-stage="1"></i><i class="mark" data-stage="2"></i>
 </section>
 
 <!-- STORY: inset panel, shaped picture -->

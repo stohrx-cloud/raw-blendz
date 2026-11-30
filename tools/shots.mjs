@@ -42,10 +42,8 @@ async function to(page, sel, offset = 0) {
   for (const v of ['Kale', 'Beets', 'Roasted sweet potato', 'Avocado', 'Hummus', 'Cashews']) await page.click(`input[value="${v}"]`, { force: true });
   await page.click('input[value="Tahini lemon"]', { force: true });
   await shoot(page, 'desktop-04-build-a-bowl');
-  await to(page, '.mark[data-stage="0"]', -10);
+  await to(page, '#juices', -60);
   await shoot(page, 'desktop-05-juices');
-  await to(page, '.mark[data-stage="2"]', 0);
-  await shoot(page, 'desktop-06-juices-zoom');
   await to(page, '#story', -20);
   await shoot(page, 'desktop-07-story');
   await to(page, '#visit');
@@ -54,7 +52,6 @@ async function to(page, sel, offset = 0) {
   await shoot(page, 'desktop-09-footer');
   await ctx.close();
 }
-function innerHeightHalf(h) { return h / 2; }
 
 // Phone
 {
@@ -67,16 +64,22 @@ function innerHeightHalf(h) { return h / 2; }
   await to(page, '#menu-title', -372);
   await shoot(page, 'phone-02-menu');
   await to(page, '#bowl', -10);
-  for (const v of ['Spinach', 'Black beans', 'Roasted corn', 'Guacamole']) await page.click(`input[value="${v}"]`, { force: true });
   await shoot(page, 'phone-03-build-a-bowl');
-  await to(page, '.s-sum', -120);
-  await shoot(page, 'phone-04-your-bowl');
-  await to(page, '.mark[data-stage="2"]', -380);
-  await shoot(page, 'phone-05-juices');
+  await page.click('.s-base [data-next]');
+  await pause(700);
+  for (const v of ['Spinach', 'Black beans', 'Roasted corn', 'Guacamole']) await page.click(`input[value="${v}"]`, { force: true });
+  await to(page, '.s-top', -12);
+  await shoot(page, 'phone-04-toppings');
+  await page.click('.s-top [data-next]');
+  await pause(700);
+  await to(page, '.s-dress', -260);
+  await shoot(page, 'phone-05-your-bowl');
+  await to(page, '#juices', -10);
+  await shoot(page, 'phone-06-juices');
   await to(page, '#visit');
-  await shoot(page, 'phone-06-visit');
+  await shoot(page, 'phone-07-visit');
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await shoot(page, 'phone-07-footer');
+  await shoot(page, 'phone-08-footer');
   await ctx.close();
 }
 await browser.close();

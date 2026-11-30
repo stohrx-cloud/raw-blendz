@@ -145,6 +145,11 @@
     $('[data-total]').textContent = money(total);
     $('[data-plus]').textContent = pr ? 'plus protein, priced at the counter' : (order.length < 5 ? `${5 - order.length} more topping${5 - order.length === 1 ? '' : 's'} included` : 'before tax');
     $('[data-count]').textContent = `${Math.min(order.length, 5)} of 5 picked.`;
+    const pick = (k, t) => { const el = $(`[data-pick="${k}"]`); if (el) el.textContent = t; };
+    pick('base', `${f.get('base')}, ${half ? 'half' : 'full'}`);
+    pick('top', order.length ? `${order.length} picked` : 'None yet');
+    pick('dress', dr + (f.get('extraDressing') ? ' + extra' : ''));
+    pick('prot', [pr || 'No protein', f.get('wrap') ? 'wrap' : ''].filter(Boolean).join(', '));
     form.dataset.text = `Hi RawBlendz, I'd like to order: ${lines.map(l => l[0]).join(', ')}. Total ${money(total)}${pr ? ' plus protein' : ''}.`;
   }
   form.addEventListener('change', e => {
@@ -162,20 +167,31 @@
   });
   build();
 
-  const steps = $('.steps');
-  const bar = $('.progress i');
-  const paintBar = () => {
-    const max = steps.scrollWidth - steps.clientWidth;
-    const vis = steps.clientWidth / steps.scrollWidth;
-    const p = max > 0 ? steps.scrollLeft / max : 1;
-    bar.style.transform = `translateX(${(p * (1 - vis) * 100).toFixed(2)}%) scaleX(${vis.toFixed(3)})`;
-  };
-  steps.addEventListener('scroll', paintBar, { passive: true });
-  addEventListener('resize', paintBar);
-  paintBar();
-  $$('.build-nav .sq').forEach(b => b.addEventListener('click', () => {
-    steps.scrollBy({ left: +b.dataset.dir * 332, behavior: reduce ? 'auto' : 'smooth' });
-  }));
+  // Phones: one step open at a time; each closed step shows what was picked
+  const stepEls = $$('.step:not(.s-sum)', form);
+  const phone = matchMedia('(max-width: 640px)');
+  function openStep(target) {
+    stepEls.forEach(st => {
+      const on = st === target;
+      st.classList.toggle('open', on);
+      $('.step-toggle', st).setAttribute('aria-expanded', String(on || !phone.matches));
+    });
+  }
+  stepEls.forEach((st, i) => {
+    $('.step-toggle', st).addEventListener('click', () => {
+      if (!phone.matches) return;
+      openStep(st.classList.contains('open') ? null : st);
+    });
+    $('[data-next]', st).addEventListener('click', () => {
+      const next = stepEls[i + 1];
+      openStep(next || null);
+      const goal = next || $('.s-sum', form);
+      requestAnimationFrame(() => goal.scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }));
+    });
+  });
+  const syncPhone = () => openStep(phone.matches ? stepEls[0] : null);
+  phone.addEventListener('change', syncPhone);
+  syncPhone();
 
   /* ---------- Fit the phone number and the footer name to the measure ---------- */
   function fit(el, box = el.parentElement) {
@@ -189,24 +205,4 @@
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
   addEventListener('resize', fitAll);
 
-  /* ---------- Juices: one frame, three distances ---------- */
-  const juices = $('.juices');
-  const jl = $$('.juice-list li');
-  const setStage = s => {
-    juices.dataset.stage = s;
-    jl.forEach((li, i) => li.classList.toggle('cur', i === +s));
-  };
-  setStage('0');
-  if (!reduce) {
-    // the stage follows how far the pinned run has been read: whole, Re-Plenish, Re-Cover
-    const paintJuice = () => {
-      const r = juices.getBoundingClientRect();
-      const run = r.height - innerHeight;
-      const p = run > 0 ? -r.top / run : 0;
-      const s = p < 0.3 ? '0' : p < 0.62 ? '1' : '2';
-      if (juices.dataset.stage !== s) setStage(s);
-    };
-    addEventListener('scroll', paintJuice, { passive: true });
-    paintJuice();
-  }
 })();
